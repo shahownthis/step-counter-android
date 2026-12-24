@@ -19,7 +19,7 @@ class MidnightWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, param
         var raw: Long? = null
         val sm = applicationContext.getSystemService(Context.SENSOR_SERVICE) as SensorManager
         val sensor = sm.getDefaultSensor(Sensor.TYPE_STEP_COUNTER)
-        if (sensor != null) {
+        if (sensor != null && Store.get(applicationContext).stepsOn) {
             val latch = CountDownLatch(1)
             val l = object : SensorEventListener {
                 override fun onSensorChanged(e: SensorEvent) { raw = e.values[0].toLong(); latch.countDown() }
@@ -31,7 +31,11 @@ class MidnightWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, param
             } catch (_: SecurityException) { /* permission not granted */ }
             finally { sm.unregisterListener(l) }
         }
-        StepRepository(applicationContext).midnightRollover(raw)
+        val st = Store.get(applicationContext)
+        st.steps.midnightRollover(raw)
+        st.steps.prune()
+        st.pruneFasts()
+        Notifier.refresh(applicationContext)
         schedule(applicationContext, replace = true)
         return Result.success()
     }

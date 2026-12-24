@@ -2,13 +2,7 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <!-- Step ring -->
-    <path android:strokeColor="#1DE9B6" android:strokeWidth="5" android:strokeLineCap="round"
-        android:pathData="M54,26 a28,28 0 1,1 0,56 a28,28 0 1,1 0,-56 z" />
-    <!-- Footprints -->
-    <path android:fillColor="#1DE9B6"
-        android:pathData="M40,50 a6,8 0 1,0 12,0 a6,8 0 1,0 -12,0 z
-        M42,63 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 z
-        M56,41 a6,8 0 1,0 12,0 a6,8 0 1,0 -12,0 z
-        M58,54 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 z" />
+    <path android:strokeColor="#F57C00" android:strokeWidth="5" android:strokeLineCap="round" android:pathData="M54,28 a26,26 0 1,1 -26,26" />
+    <path android:strokeColor="#3BA88E" android:strokeWidth="5" android:strokeLineCap="round" android:pathData="M28,54 a26,26 0 0,1 26,-26" />
+    <path android:strokeColor="#F57C00" android:strokeWidth="4.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M38,56 h6 l4,-9 l6,18 l4,-9 h8" />
 </vector>
