@@ -100,10 +100,11 @@ fun FastingScreen(store: Store, openPlans: () -> Unit, onEnd: (Draft) -> Unit) {
 
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)
-            .padding(top = 20.dp, bottom = 120.dp),
+            .padding(top = 20.dp)
+            .padding(bottom = 112.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(if (a != null) "You're fasting" else "Ready to fast", fontSize = 26.sp, fontWeight = FontWeight.Bold)
+        Text(if (a != null) "You're fasting" else "Ready to fast", fontSize = 26.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
         Spacer(Modifier.height(12.dp))
         OutlinedButton(onClick = openPlans, border = BorderStroke(1.5.dp, Orange), shape = CircleShape) {
             Text((a?.plan ?: store.planName).uppercase(), color = Orange, fontWeight = FontWeight.SemiBold)
@@ -121,12 +122,12 @@ fun FastingScreen(store: Store, openPlans: () -> Unit, onEnd: (Draft) -> Unit) {
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("Remaining (${100 - pct}%)", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(fmtHMS(remaining), fontSize = 40.sp, fontWeight = FontWeight.Bold)
+                Text(fmtHMS(remaining), fontSize = 40.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
             }
         }
         Spacer(Modifier.height(16.dp))
         Text("Elapsed time ($pct%)", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(fmtElapsed(elapsed), fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
+        Text(fmtElapsed(elapsed), fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onBackground)
         Spacer(Modifier.height(24.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
             EditableStamp("Started fasting", start, true, { picker = true }, Modifier.weight(1f))

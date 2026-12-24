@@ -36,7 +36,8 @@ fun StepsScreen(store: Store, hasPerm: Boolean, requestPerm: () -> Unit, importS
 
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)
-            .padding(top = 16.dp, bottom = 120.dp),
+            .padding(top = 16.dp)
+            .padding(bottom = 112.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

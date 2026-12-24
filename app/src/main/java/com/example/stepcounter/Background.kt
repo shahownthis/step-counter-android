@@ -65,6 +65,9 @@ object Notifier {
             .setCategory(NotificationCompat.CATEGORY_SERVICE)
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
             .setContentIntent(openApp(ctx))
+            .setDeleteIntent(PendingIntent.getBroadcast(
+                ctx, 9, Intent(ctx, DismissReceiver::class.java).setAction("DISMISSED"),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
         if (a != null) {
             val target = a.start + a.goalMin * 60_000L
             b.setContentTitle("Fasting · ${a.plan}")
@@ -223,5 +226,12 @@ class BootReceiver : BroadcastReceiver() {
         Alarms.schedule(ctx)
         Notifier.syncService(ctx)
         MidnightWorker.schedule(ctx)
+    }
+}
+
+/** Re-posts the persistent notification if the user swipes it away (only while the setting is enabled). */
+class DismissReceiver : BroadcastReceiver() {
+    override fun onReceive(ctx: Context, intent: Intent) {
+        if (Store.get(ctx).persist) Notifier.refresh(ctx)
     }
 }

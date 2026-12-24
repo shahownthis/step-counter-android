@@ -111,7 +111,8 @@ fun Root(store: Store) {
     }
     BackHandler(enabled = back != null) { back?.invoke() }
 
-    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background, contentColor = MaterialTheme.colorScheme.onBackground) {
+      Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
             val title = when (screen) {
                 Screen.Main -> "FastStep"
@@ -143,6 +144,7 @@ fun Root(store: Store) {
         if (screen == Screen.Main) {
             BottomNav(tab, { tab = it }, Modifier.align(Alignment.BottomCenter))
         }
+      }
     }
 }
 
